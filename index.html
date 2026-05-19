@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Abriendo tu pedido…</title>
+  <style>
+    body {
+      font-family: -apple-system, sans-serif;
+      display: flex; align-items: center; justify-content: center;
+      min-height: 100vh; margin: 0;
+      background: #111827; color: #fff; text-align: center;
+      padding: 20px;
+    }
+    .box { max-width: 320px; }
+    .icon { font-size: 48px; margin-bottom: 16px; }
+    h2 { font-size: 20px; margin: 0 0 8px; }
+    p  { font-size: 14px; color: #9ca3af; margin: 0 0 20px; line-height: 1.5; }
+    a  {
+      display: inline-block;
+      background: #3b82f6; color: #fff;
+      padding: 12px 24px; border-radius: 10px;
+      text-decoration: none; font-weight: 700; font-size: 15px;
+    }
+  </style>
+</head>
+<body>
+<div class="box">
+  <div class="icon">🍽️</div>
+  <h2>Abriendo tu pedido…</h2>
+  <p>Si no se abre automáticamente, toca el botón.</p>
+  <a id="btn" href="#">Ver mi pedido</a>
+</div>
+
+<script>
+  // Lee el parámetro ?mesa= de la URL de esta página
+  var params  = new URLSearchParams(window.location.search);
+  var mesaId  = params.get('mesa') || '';
+
+  // URL base de tu Apps Script público
+  var baseUrl = 'https://script.google.com/macros/s/AKfycbyOQYgZ-N-Itpho4VPf5uVdSLgKEfTMbX3chhzcT_IFaFMaLZ05sQybBtxShgr-Q_R-/exec';
+  var destUrl = baseUrl + '?mesa=' + mesaId;
+
+  // URL para abrir directamente en Chrome (iOS)
+  var chromeUrl = destUrl.replace('https://', 'googlechromes://');
+
+  var isIOS = /iPhone|iPad|iPod/i.test(navigator.userAgent);
+
+  // Actualizar el botón de fallback
+  document.getElementById('btn').href = destUrl;
+
+  if (isIOS) {
+    // Intentar abrir Chrome
+    window.location.href = chromeUrl;
+    // Si Chrome no está instalado, redirigir a Safari tras 1.5s
+    setTimeout(function() {
+      window.location.href = destUrl;
+    }, 1500);
+  } else {
+    // Android / escritorio: ir directo
+    window.location.href = destUrl;
+  }
+</script>
+</body>
+</html>
